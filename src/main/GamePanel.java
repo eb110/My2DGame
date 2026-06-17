@@ -1,6 +1,7 @@
 package src.main;
 
 import src.entity.Player;
+import src.tile.TileManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,10 +16,18 @@ public class GamePanel extends JPanel implements Runnable {
     public final int tileSize = originalTileSize * scale; //48x48 tiles
 
     //game screen => 48 x 16 horizontal and 12 x 16 vertical => 4 : 3 ratio
-    final int maxScreenCol = 16; //48 x 16
-    final int maxScreenRow = 12; //48 x 12
-    final int screenWidth = tileSize * maxScreenCol; //768px
-    final int screenHeight = tileSize * maxScreenRow; //576px
+    public final int maxScreenCol = 16; //48 x 16
+    public final int maxScreenRow = 12; //48 x 12
+    public final int screenWidth = tileSize * maxScreenCol; //768px
+    public final int screenHeight = tileSize * maxScreenRow; //576px
+
+    //WORLD SETTINGS
+
+    //both sizes are related to current loaded map
+    public final int maxWorldCol = 32;
+    public final int maxWorldRow = 24;
+    public final int worldWidth = tileSize * maxWorldCol;
+    public final int worldHeight = tileSize * maxWorldRow;
 
     //FPS
     int FPS = 60;
@@ -27,8 +36,8 @@ public class GamePanel extends JPanel implements Runnable {
 
     //start the time => start the flow of the game
     Thread gameThread;
-
-    Player player = new Player(this, keyH);
+    TileManager tileManager = new TileManager(this);
+    public Player player = new Player(this, keyH);
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -89,6 +98,8 @@ public class GamePanel extends JPanel implements Runnable {
         //Graphics2D => sophisticated control over graphic element
         Graphics2D g2 = (Graphics2D)g;
 
+        //layers approach - order is important
+        tileManager.draw(g2);
         player.drawPlayer(g2);
 
         g2.dispose();
