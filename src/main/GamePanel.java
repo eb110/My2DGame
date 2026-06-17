@@ -1,5 +1,7 @@
 package src.main;
 
+import src.entity.Player;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -10,7 +12,7 @@ public class GamePanel extends JPanel implements Runnable {
     final int originalTileSize = 16; //16x16 tiles
     final int scale = 3; // 16 x 3 / 16 x 3
 
-    final int tileSize = originalTileSize * scale; //48x48 tiles
+    public final int tileSize = originalTileSize * scale; //48x48 tiles
 
     //game screen => 48 x 16 horizontal and 12 x 16 vertical => 4 : 3 ratio
     final int maxScreenCol = 16; //48 x 16
@@ -26,10 +28,7 @@ public class GamePanel extends JPanel implements Runnable {
     //start the time => start the flow of the game
     Thread gameThread;
 
-    //set players default position
-    int playerX = 100;
-    int playerY = 100;
-    int playerSpeed = 4;
+    Player player = new Player(this, keyH);
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -79,18 +78,7 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     public void update(){
-        if(keyH.upPressed){
-            playerY -= playerSpeed;
-        }
-        if(keyH.downPressed){
-            playerY += playerSpeed;
-        }
-        if(keyH.leftPressed){
-            playerX -= playerSpeed;
-        }
-        if(keyH.rightPressed){
-            playerX += playerSpeed;
-        }
+        player.updatePlayerPosition();
     }
 
     public void paintComponent(Graphics g){
@@ -101,9 +89,8 @@ public class GamePanel extends JPanel implements Runnable {
         //Graphics2D => sophisticated control over graphic element
         Graphics2D g2 = (Graphics2D)g;
 
-        g2.setColor(Color.white);
-        //rectangle on the screen
-        g2.fillRect(playerX, playerY, tileSize, tileSize);
+        player.drawPlayer(g2);
+
         g2.dispose();
     }
 
